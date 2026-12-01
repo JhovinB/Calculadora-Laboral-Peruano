@@ -11,7 +11,7 @@ El proyecto busca facilitar el acceso a información laboral, ofreciendo herrami
 
  https://calculadora-laboral-peruano.huaylarshdelcanipaco.workers.dev
 
- La aplicación se encuentra desplegada y disponible en Hugging Face Spaces, por lo que puedes utilizarla directamente desde tu navegador, sin necesidad de instalar programas adicionales.
+ La aplicación se encuentra desplegada y disponible en Cloudflare, por lo que puedes utilizarla directamente desde tu navegador, sin necesidad de instalar programas adicionales.
 
 # Funcionalidades
 
@@ -26,7 +26,7 @@ El proyecto busca facilitar el acceso a información laboral, ofreciendo herrami
 
 Javascript: lenguaje principal de desarrollo.
 
-Cloudfare: plataforma utilizada para el despliegue de la aplicación.
+Cloudflare: plataforma utilizada para el despliegue de la aplicación.
 
 🎯 Objetivo del proyecto
 Desarrollar una herramienta tecnológica intuitiva y accesible que permita a los trabajadores peruanos conocer y estimar sus beneficios laborales, simplificando cálculos que normalmente requieren tiempo y conocimientos específicos.
