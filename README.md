@@ -2,14 +2,14 @@
 
 Tus derechos laborales, más fáciles de calcular.
 
-Una herramienta desarrollada en Python, diseñada para el mercado laboral peruano, que permite calcular y estimar de manera rápida y sencilla los principales beneficios y derechos laborales establecidos en la normativa peruana.
+Una herramienta desarrollada con Javascript, diseñada para el mercado laboral peruano, que permite calcular y estimar de manera rápida y sencilla los principales beneficios y derechos laborales establecidos en la normativa peruana.
 
 El proyecto busca facilitar el acceso a información laboral, ofreciendo herramientas prácticas tanto para trabajadores como para empleadores.
 
 # Aplicación en línea
 🌐 ¡Prueba la aplicación aquí!
 
-https://huggingface.co/spaces/Jhovin/calculadora-cts-peru
+ https://calculadora-laboral-peruano.huaylarshdelcanipaco.workers.dev
 
  La aplicación se encuentra desplegada y disponible en Hugging Face Spaces, por lo que puedes utilizarla directamente desde tu navegador, sin necesidad de instalar programas adicionales.
 
@@ -24,9 +24,9 @@ https://huggingface.co/spaces/Jhovin/calculadora-cts-peru
 
 # Tecnologías utilizadas
 
-Python: lenguaje principal de desarrollo.
+Javascript: lenguaje principal de desarrollo.
 
-Hugging Face Spaces: plataforma utilizada para el despliegue de la aplicación.
+Cloudfare: plataforma utilizada para el despliegue de la aplicación.
 
 🎯 Objetivo del proyecto
 Desarrollar una herramienta tecnológica intuitiva y accesible que permita a los trabajadores peruanos conocer y estimar sus beneficios laborales, simplificando cálculos que normalmente requieren tiempo y conocimientos específicos.
