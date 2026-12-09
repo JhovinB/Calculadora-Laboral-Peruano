@@ -13,8 +13,12 @@ function round2(n) {
   return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 }
 
+function esVacio(texto) {
+  return texto === null || texto === undefined || String(texto).trim() === "";
+}
+
 function validarMonto(texto, nombreCampo) {
-  if (texto === null || texto === undefined || String(texto).trim() === "") {
+  if (esVacio(texto)) {
     return { valor: 0, valido: false, error: `El campo '${nombreCampo}' no puede estar vacío.` };
   }
   const limpio = String(texto).trim().replace(/,/g, "");
@@ -29,7 +33,7 @@ function validarMonto(texto, nombreCampo) {
 }
 
 function validarEntero(texto, nombreCampo) {
-  if (texto === null || texto === undefined || String(texto).trim() === "") {
+  if (esVacio(texto)) {
     return { valor: 0, valido: false, error: `El campo '${nombreCampo}' no puede estar vacío.` };
   }
   const limpio = String(texto).trim();
@@ -85,6 +89,11 @@ function initGrati() {
 
   function calcGrati() {
     const out = document.getElementById("g_output");
+    if (esVacio(elSueldo.value)) {
+      out.innerHTML = `<div class="info-box">💡 Ingresa tu <strong>Sueldo Base Mensual (S/)</strong> para calcular tu gratificación y bonificación extraordinaria.</div>`;
+      return;
+    }
+
     const { valor: sueldo, valido, error } = validarMonto(elSueldo.value, "Sueldo Base Mensual (Gratificación)");
     if (!valido) { out.innerHTML = `<div class="error-box">${error}</div>`; return; }
 
@@ -150,6 +159,11 @@ function initCts() {
 
   function calcCts() {
     const out = document.getElementById("c_output");
+    if (esVacio(elSueldo.value)) {
+      out.innerHTML = `<div class="info-box">💡 Ingresa tu <strong>Sueldo Base Mensual (S/)</strong> para estimar el depósito semestral de CTS.</div>`;
+      return;
+    }
+
     const { valor: sueldo, valido, error } = validarMonto(elSueldo.value, "Sueldo Base Mensual (CTS)");
     if (!valido) { out.innerHTML = `<div class="error-box">${error}</div>`; return; }
 
@@ -212,6 +226,11 @@ function initLiq() {
 
   function calcLiq() {
     const out = document.getElementById("l_output");
+    if (esVacio(elSueldo.value)) {
+      out.innerHTML = `<div class="info-box">💡 Ingresa tu <strong>Sueldo Básico Mensual</strong> y fechas de ingreso y cese para estimar tu liquidación.</div>`;
+      return;
+    }
+
     const rSueldo = validarMonto(elSueldo.value, "Sueldo Básico Mensual");
     const rQuinta = validarMonto(document.getElementById("l_quinta").value || "0", "Retención Renta 5ta Categoría");
     const fechaIngreso = parseDateISO(document.getElementById("l_ingreso").value);
@@ -358,6 +377,11 @@ function initNeto() {
     document.getElementById("n_quinta_manual_wrap").style.display = quintaModo === "MANUAL" ? "block" : "none";
 
     const out = document.getElementById("n_output");
+    if (esVacio(elSueldo.value)) {
+      out.innerHTML = `<div class="info-box">💡 Ingresa tu <strong>Sueldo Bruto Mensual</strong> para ver el desglose de descuentos y tu sueldo neto estimado.</div>`;
+      return;
+    }
+
     const rSueldo = validarMonto(elSueldo.value, "Sueldo Bruto Mensual");
     if (!rSueldo.valido) { out.innerHTML = `<div class="error-box">${rSueldo.error}</div>`; return; }
 
@@ -435,16 +459,16 @@ function initIr5() {
     const gratiRaw = irGratiEl.value;
     const retenidoRaw = document.getElementById("ir_retenido").value;
 
-    if (sueldoRaw === null || String(sueldoRaw).trim() === "") {
-      out.innerHTML = "";
+    if (esVacio(sueldoRaw)) {
+      out.innerHTML = `<div class="info-box">💡 Ingresa tu <strong>Ingreso Mensual Bruto</strong> para estimar tu retención anual y mensual de Renta de 5ta Categoría.</div>`;
       return;
     }
 
     const rSueldo = validarMonto(sueldoRaw, "Ingreso Mensual Bruto (5ta Cat)");
-    const rGrati = String(gratiRaw || "").trim() === ""
+    const rGrati = esVacio(gratiRaw)
       ? { valor: 0, valido: true, error: "" }
       : validarMonto(gratiRaw, "Gratificaciones Proyectadas");
-    const rRetenido = String(retenidoRaw || "").trim() === ""
+    const rRetenido = esVacio(retenidoRaw)
       ? { valor: 0, valido: true, error: "" }
       : validarMonto(retenidoRaw, "Retenciones ya descontadas");
 
@@ -508,8 +532,12 @@ function initIr5() {
 
   irSueldoEl.addEventListener("input", () => {
     if (!gratiEditadoManual) {
-      const r = validarMonto(irSueldoEl.value, "Ingreso Mensual Bruto");
-      if (r.valido) irGratiEl.value = (r.valor * 2).toFixed(2);
+      if (esVacio(irSueldoEl.value)) {
+        irGratiEl.value = "";
+      } else {
+        const r = validarMonto(irSueldoEl.value, "Ingreso Mensual Bruto");
+        if (r.valido) irGratiEl.value = (r.valor * 2).toFixed(2);
+      }
     }
     calcIr5();
   });
@@ -529,9 +557,14 @@ function initHe() {
 
   function calcHe() {
     const out = document.getElementById("he_output");
+    if (esVacio(elSueldo.value)) {
+      out.innerHTML = `<div class="info-box">💡 Escribe tu <strong>Sueldo Base Mensual (S/)</strong> para calcular el valor de la hora ordinaria y el pago por horas extras.</div>`;
+      return;
+    }
+
     const rSueldo = validarMonto(elSueldo.value, "Sueldo Base Mensual (Horas Extras)");
-    const rH25 = validarEntero(document.getElementById("he_h25").value, "Número de Horas Extras (25%)");
-    const rH35 = validarEntero(document.getElementById("he_h35").value, "Número de Horas Extras (35%)");
+    const rH25 = validarEntero(document.getElementById("he_h25").value || "0", "Número de Horas Extras (25%)");
+    const rH35 = validarEntero(document.getElementById("he_h35").value || "0", "Número de Horas Extras (35%)");
     const errores = [];
     if (!rSueldo.valido) errores.push(rSueldo.error);
     if (!rH25.valido) errores.push(rH25.error);
