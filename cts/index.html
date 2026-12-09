@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de CTS Perú (Mayo y Noviembre) — Fórmula y Ejemplo</title>
+  <meta name="description" content="Calcula cuánto te corresponde de CTS en mayo o noviembre en Perú. Incluye 1/6 de gratificación, asignación familiar y cálculo proporcional por meses y días." />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Navegación principal">
+      <a class="brand" href="/">🇵🇪 Calculadoras Laborales Perú</a>
+      <div class="nav-links">
+        <a href="/gratificacion/">Gratificaciones</a>
+        <a class="active" href="/cts/">CTS</a>
+        <a href="/liquidacion/">Liquidación</a>
+        <a href="/sueldo-neto/">Sueldo Neto</a>
+        <a href="/quinta-categoria/">Impuesto 5ta</a>
+        <a href="/horas-extras/">Horas Extras</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-tag">🏦 Depósitos de Mayo y Noviembre</div>
+      <h1>Calculadora de CTS en Perú</h1>
+      <p>Estima el monto de tu Compensación por Tiempo de Servicios correspondiente al periodo semestral según tu fecha de ingreso.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Simulador de Depósito Semestral CTS</h2>
+      <p class="desc">Completa tus datos salariales y selecciona el periodo de depósito (Mayo o Noviembre).</p>
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label class="lbl" for="c_sueldo">Sueldo Base Mensual (S/)</label>
+            <input type="text" id="c_sueldo" placeholder="1230.00" />
+          </div>
+          <div class="field">
+            <label class="lbl">¿Tiene hijos? (Asignación Familiar S/ 123.00)</label>
+            <div class="radio-row">
+              <label><input type="radio" name="c_hijos" value="Sí" /> Sí</label>
+              <label><input type="radio" name="c_hijos" value="No" checked /> No</label>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label class="lbl" for="c_periodo">Seleccione el Periodo de Depósito CTS</label>
+            <select id="c_periodo">
+              <option value="Mayo">Mayo (Noviembre – Abril)</option>
+              <option value="Noviembre" selected>Noviembre (Mayo – Octubre)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="c_fecha">Fecha de Ingreso Laboral</label>
+            <input type="date" id="c_fecha" value="2026-01-01" />
+          </div>
+        </div>
+      </div>
+      <div id="c_output"></div>
+    </section>
+
+    <article class="article-section">
+      <h2>¿Cómo se calcula la CTS en Perú?</h2>
+      <p>La Compensación por Tiempo de Servicios (CTS) es un beneficio social que actúa como fondo de respaldo frente al cese laboral. Se deposita dos veces al año: hasta el <strong>15 de mayo</strong> (por el semestre noviembre–abril) y hasta el <strong>15 de noviembre</strong> (por el semestre mayo–octubre).</p>
+
+      <h3>Fórmula básica</h3>
+      <p>Para un trabajador que laboró los 6 meses completos del semestre, la fórmula habitual considera la remuneración computable más un sexto de la gratificación percibida en el periodo, dividido entre 12 y multiplicado por los meses laborados (más los días proporcionales entre 360).</p>
+
+      <details class="faq-item">
+        <summary>¿Qué requisito mínimo de tiempo debo cumplir para recibir CTS?</summary>
+        <p>Corresponde a los trabajadores en planilla que cumplan una jornada mínima de 4 horas diarias y tengan al menos un mes completo de vínculo laboral al cierre del semestre respectivo.</p>
+      </details>
+    </article>
+
+    <footer class="legal-box">
+      <strong>Nota Legal Importante</strong>
+      Los resultados mostrados son estimaciones referenciales basadas en parámetros laborales configurados para Perú y no constituyen asesoría legal o contable formal.
+      <div class="footer-links">
+        <a href="/">Inicio</a>
+        <a href="/sobre-nosotros.html">Sobre Nosotros</a>
+        <a href="/privacidad.html">Política de Privacidad</a>
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <a href="/contacto.html">Contacto</a>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/calculators.js"></script>
+</body>
+</html>

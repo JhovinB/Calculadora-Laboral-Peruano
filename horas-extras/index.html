@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Horas Extras Perú (25%, 35% y Horario Nocturno)</title>
+  <meta name="description" content="Calcula el pago de tus horas extras en Perú: primeras 2 horas con recargo del 25%, horas adicionales al 35% y sobretasa por jornada nocturna." />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Navegación principal">
+      <a class="brand" href="/">🇵🇪 Calculadoras Laborales Perú</a>
+      <div class="nav-links">
+        <a href="/gratificacion/">Gratificaciones</a>
+        <a href="/cts/">CTS</a>
+        <a href="/liquidacion/">Liquidación</a>
+        <a href="/sueldo-neto/">Sueldo Neto</a>
+        <a href="/quinta-categoria/">Impuesto 5ta</a>
+        <a class="active" href="/horas-extras/">Horas Extras</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-tag">⏰ Sobretiempo laboral · D.S. 007-2002-TR</div>
+      <h1>Calculadora de Horas Extras en Perú</h1>
+      <p>Calcula cuánto deben pagarte por horas adicionales trabajadas fuera de tu jornada ordinaria, con recargos del 25% y 35%.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Simulador de Pago por Horas Extras</h2>
+      <p class="desc">Ingresa tu sueldo mensual y la cantidad de horas extras realizadas al 25% y al 35%.</p>
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label class="lbl" for="he_sueldo">Sueldo Base Mensual (S/)</label>
+            <input type="text" id="he_sueldo"  placeholder="1230.00" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="he_h25">Número de Horas Extras (25%)</label>
+            <input type="text" id="he_h25" value="4" />
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label class="lbl" for="he_h35">Número de Horas Extras (35%)</label>
+            <input type="text" id="he_h35" value="2" />
+          </div>
+          <label class="check-row">
+            <input type="checkbox" id="he_noct" />
+            ¿Incluye recargo por trabajo nocturno (35% adicional sobre la hora ordinaria)?
+          </label>
+        </div>
+      </div>
+      <div id="he_output"></div>
+    </section>
+
+    <article class="article-section">
+      <h2>¿Cómo se calculan las horas extras en Perú?</h2>
+      <p>El trabajo en sobretiempo es voluntario y se remunera con un recargo sobre el valor de la hora ordinaria del trabajador:</p>
+      <ul>
+        <li><strong>Valor de la hora ordinaria:</strong> se obtiene dividiendo la remuneración mensual entre 30 días y luego entre 8 horas (si la jornada diaria es de 8 horas).</li>
+        <li><strong>Primeras 2 horas extras del día:</strong> tienen un recargo mínimo del <strong>25%</strong> adicional por cada hora.</li>
+        <li><strong>A partir de la 3ra hora extra en adelante:</strong> tienen un recargo mínimo del <strong>35%</strong> adicional por cada hora.</li>
+        <li><strong>Horario nocturno (10:00 p.m. a 6:00 a.m.):</strong> cuenta con una sobretasa del 35% respecto de la remuneración mínima vigente para la jornada nocturna.</li>
+      </ul>
+    </article>
+
+    <footer class="legal-box">
+      <strong>Nota Legal Importante</strong>
+      Los resultados mostrados son estimaciones referenciales basadas en parámetros laborales configurados para Perú y no constituyen asesoría legal o contable formal.
+      <div class="footer-links">
+        <a href="/">Inicio</a>
+        <a href="/sobre-nosotros.html">Sobre Nosotros</a>
+        <a href="/privacidad.html">Política de Privacidad</a>
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <a href="/contacto.html">Contacto</a>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/calculators.js"></script>
+</body>
+</html>

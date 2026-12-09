@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Sueldo Neto Perú — De Bruto a Líquido (AFP, ONP y 5ta)</title>
+  <meta name="description" content="Convierte tu sueldo bruto a sueldo neto en Perú. Incluye descuentos de AFP u ONP, asignación familiar (S/ 123.00) y estimación de renta de 5ta categoría." />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Navegación principal">
+      <a class="brand" href="/">🇵🇪 Calculadoras Laborales Perú</a>
+      <div class="nav-links">
+        <a href="/gratificacion/">Gratificaciones</a>
+        <a href="/cts/">CTS</a>
+        <a href="/liquidacion/">Liquidación</a>
+        <a class="active" href="/sueldo-neto/">Sueldo Neto</a>
+        <a href="/quinta-categoria/">Impuesto 5ta</a>
+        <a href="/horas-extras/">Horas Extras</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-tag">💵 Simulador de boleta mensual</div>
+      <h1>Calculadora de Sueldo Neto en Perú</h1>
+      <p>Calcula cuánto recibirás líquido en tu cuenta bancaria descontando AFP u ONP, estimando 5ta categoría y sumando asignación familiar si corresponde.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Simulador de Sueldo Neto (Ingreso de Nuevo Trabajador)</h2>
+      <p class="desc">Ingresa tu sueldo bruto mensual y selecciona tus opciones previsionales y tributarias.</p>
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label class="lbl" for="n_sueldo">Sueldo Bruto Mensual (S/)</label>
+            <input type="text" id="n_sueldo" placeholder="2500.00" />
+          </div>
+          <div class="field">
+            <label class="lbl">¿Tiene hijos? (Asignación Familiar S/ 123.00)</label>
+            <div class="radio-row">
+              <label><input type="radio" name="n_hijos" value="Sí" checked /> Sí</label>
+              <label><input type="radio" name="n_hijos" value="No" /> No</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lbl" for="n_quinta_modo">Renta de 5ta Categoría</label>
+            <select id="n_quinta_modo">
+              <option value="AUTO" selected>Estimado automático (si supera 7 UIT al año)</option>
+              <option value="NONE">No incluir / S/ 0.00</option>
+              <option value="MANUAL">Ingresar monto mensual manual</option>
+            </select>
+          </div>
+          <div class="field" id="n_quinta_manual_wrap" style="display:none;">
+            <label class="lbl" for="n_quinta_manual">Retención Mensual 5ta Categoría (S/)</label>
+            <input type="text" id="n_quinta_manual" value="0.00" placeholder="0.00" />
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label class="lbl" for="n_pension">Sistema de Pensiones</label>
+            <select id="n_pension">
+              <option value="AFP_PROM" selected>AFP (Promedio 11.83%)</option>
+              <option value="ONP">ONP (13%)</option>
+              <option value="NONE">Ninguno / Exonerado</option>
+            </select>
+          </div>
+          <div class="field" id="n_afp_wrap">
+            <label class="lbl" for="n_afp_tipo">Tipo de Comisión AFP</label>
+            <select id="n_afp_tipo">
+              <option value="FLUJO" selected>Flujo (aprox. 1.47%)</option>
+              <option value="MIXTA">Mixta (aprox. 0.55%)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="n_output"></div>
+    </section>
+
+    <article class="article-section">
+      <h2>¿Cómo pasar de sueldo bruto a sueldo neto en Perú?</h2>
+      <p>Cuando recibes una oferta laboral en planilla, el monto acordado suele expresarse en <strong>sueldo bruto</strong> (antes de descuentos de ley). Para conocer el <strong>sueldo neto</strong> que se depositará en tu cuenta:</p>
+      <ul>
+        <li><strong>Se suman ingresos adicionales:</strong> como la Asignación Familiar (S/ 123.00) si tienes hijos menores de edad o estudiantes hasta los 24 años.</li>
+        <li><strong>Se descuenta el sistema de pensiones:</strong> 13% fijo en el caso de la ONP, o un porcentaje compuesto en AFP (10% de aporte obligatorio al fondo + prima de seguro + comisión según flujo o saldo).</li>
+        <li><strong>Se retiene Renta de 5ta Categoría:</strong> solo si tus ingresos anuales proyectados superan el equivalente a 7 UIT (S/ 38,500.00 con UIT de S/ 5,500.00).</li>
+      </ul>
+    </article>
+
+    <footer class="legal-box">
+      <strong>Nota Legal Importante</strong>
+      Los resultados mostrados son estimaciones referenciales basadas en parámetros laborales configurados para Perú y no constituyen asesoría legal o contable formal.
+      <div class="footer-links">
+        <a href="/">Inicio</a>
+        <a href="/sobre-nosotros.html">Sobre Nosotros</a>
+        <a href="/privacidad.html">Política de Privacidad</a>
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <a href="/contacto.html">Contacto</a>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/calculators.js"></script>
+</body>
+</html>

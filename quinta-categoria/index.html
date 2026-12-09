@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Impuesto a la Renta 5ta Categoría Perú — Tramos y 7 UIT</title>
+  <meta name="description" content="Calcula la retención mensual del Impuesto a la Renta de Quinta Categoría en Perú. Incluye deducción de 7 UIT (S/ 38,500.00), tabla de tramos (8% a 30%) y ejemplo paso a paso." />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Navegación principal">
+      <a class="brand" href="/">🇵🇪 Calculadoras Laborales Perú</a>
+      <div class="nav-links">
+        <a href="/gratificacion/">Gratificaciones</a>
+        <a href="/cts/">CTS</a>
+        <a href="/liquidacion/">Liquidación</a>
+        <a href="/sueldo-neto/">Sueldo Neto</a>
+        <a class="active" href="/quinta-categoria/">Impuesto 5ta</a>
+        <a href="/horas-extras/">Horas Extras</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-tag">📑 Impuesto a la Renta · SUNAT Perú</div>
+      <h1>Calculadora de Impuesto a la Renta de 5ta Categoría</h1>
+      <p>Proyecta tu renta bruta anual, aplica la deducción de 7 UIT (S/ 38,500.00) y calcula la retención mensual sugerida en planilla.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Simulador de Retención Mensual de 5ta Categoría</h2>
+      <p class="desc">Cálculo referencial basado en la UIT configurada (S/ 5,500.00). Si modificas el ingreso mensual, las gratificaciones proyectadas se sugieren automáticamente.</p>
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label class="lbl" for="ir_sueldo">Ingreso Mensual Bruto (S/)</label>
+            <input type="text" id="ir_sueldo" placeholder="1230.00" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="ir_mes">Mes de cálculo en el año</label>
+            <select id="ir_mes">
+              <option value="1" selected>Enero (prorrateo entre 12 meses)</option>
+              <option value="2">Febrero</option>
+              <option value="3">Marzo</option>
+              <option value="4">Abril</option>
+              <option value="5">Mayo</option>
+              <option value="6">Junio</option>
+              <option value="7">Julio</option>
+              <option value="8">Agosto</option>
+              <option value="9">Septiembre</option>
+              <option value="10">Octubre</option>
+              <option value="11">Noviembre</option>
+              <option value="12">Diciembre</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label class="lbl" for="ir_grati">Gratificaciones Proyectadas (Julio + Diciembre S/)</label>
+            <input type="text" id="ir_grati" value="13000.00" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="ir_retenido">Retenciones ya descontadas en el año (S/, opcional)</label>
+            <input type="text" id="ir_retenido" value="0.00" placeholder="0.00" />
+          </div>
+        </div>
+      </div>
+      <div id="ir_output"></div>
+    </section>
+
+    <article class="article-section">
+      <h2>Tabla de tramos del Impuesto a la Renta de 5ta Categoría</h2>
+      <p>Para determinar si un trabajador en planilla está sujeto a retención de quinta categoría, primero se proyectan sus ingresos anuales (12 sueldos + 2 gratificaciones + otros ingresos gravados) y se descuentan <strong>7 UIT</strong> (S/ 38,500.00 con UIT de S/ 5,500.00). Si queda un saldo positivo (Renta Neta Imponible), se aplican las siguientes tasas escalonadas:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Tramo de Renta Neta Anual</th>
+            <th>Rango en Soles (UIT S/ 5,500)</th>
+            <th class="num">Tasa aplicable</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1er Tramo: Hasta 5 UIT</td>
+            <td>Hasta S/ 27,500.00</td>
+            <td class="num"><strong>8%</strong></td>
+          </tr>
+          <tr>
+            <td>2do Tramo: Más de 5 UIT hasta 20 UIT</td>
+            <td>De S/ 27,500.01 a S/ 110,000.00</td>
+            <td class="num"><strong>14%</strong></td>
+          </tr>
+          <tr>
+            <td>3er Tramo: Más de 20 UIT hasta 35 UIT</td>
+            <td>De S/ 110,000.01 a S/ 192,500.00</td>
+            <td class="num"><strong>17%</strong></td>
+          </tr>
+          <tr>
+            <td>4to Tramo: Más de 35 UIT hasta 45 UIT</td>
+            <td>De S/ 192,500.01 a S/ 247,500.00</td>
+            <td class="num"><strong>20%</strong></td>
+          </tr>
+          <tr>
+            <td>5to Tramo: Más de 45 UIT</td>
+            <td>Más de S/ 247,500.00</td>
+            <td class="num"><strong>30%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+
+    <footer class="legal-box">
+      <strong>Nota Legal Importante</strong>
+      Los resultados mostrados son estimaciones referenciales basadas en parámetros laborales configurados para Perú y no constituyen asesoría legal o contable formal.
+      <div class="footer-links">
+        <a href="/">Inicio</a>
+        <a href="/sobre-nosotros.html">Sobre Nosotros</a>
+        <a href="/privacidad.html">Política de Privacidad</a>
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <a href="/contacto.html">Contacto</a>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/calculators.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Gratificaciones Perú (Julio y Diciembre) + Bono 9%</title>
+  <meta name="description" content="Calcula tu gratificación de julio o diciembre en Perú, proporcional por meses y días trabajados, asignación familiar y bonificación extraordinaria EsSalud (9%) o EPS (6.75%)." />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="topbar" aria-label="Navegación principal">
+      <a class="brand" href="/">🇵🇪 Calculadoras Laborales Perú</a>
+      <div class="nav-links">
+        <a class="active" href="/gratificacion/">Gratificaciones</a>
+        <a href="/cts/">CTS</a>
+        <a href="/liquidacion/">Liquidación</a>
+        <a href="/sueldo-neto/">Sueldo Neto</a>
+        <a href="/quinta-categoria/">Impuesto 5ta</a>
+        <a href="/horas-extras/">Horas Extras</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-tag">🎁 Beneficio semestral · Ley 27735 y Ley 30334</div>
+      <h1>Calculadora de Gratificaciones en Perú</h1>
+      <p>Estima cuánto recibirás en Fiestas Patrias (Julio) o Navidad (Diciembre), incluyendo gratificación proporcional y bonificación extraordinaria.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Simulador de Gratificación Semestral</h2>
+      <p class="desc">Ingresa tu sueldo básico, si percibes asignación familiar, tu fecha de ingreso y tu régimen de salud.</p>
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label class="lbl" for="g_sueldo">Sueldo Base Mensual (S/)</label>
+            <input type="text" id="g_sueldo" placeholder="1230.00" />
+          </div>
+          <div class="field">
+            <label class="lbl">¿Tiene hijos? (Asignación Familiar S/ 123.00)</label>
+            <div class="radio-row">
+              <label><input type="radio" name="g_hijos" value="Sí" /> Sí</label>
+              <label><input type="radio" name="g_hijos" value="No" checked /> No</label>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="field">
+            <label class="lbl" for="g_periodo">Seleccione el Periodo de Gratificación</label>
+            <select id="g_periodo">
+              <option value="Julio">Julio (Fiestas Patrias)</option>
+              <option value="Diciembre" selected>Diciembre (Navidad)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="g_fecha">Fecha de Ingreso Laboral</label>
+            <input type="date" id="g_fecha" value="2026-01-01" />
+          </div>
+          <div class="field">
+            <label class="lbl">Aportación de Salud</label>
+            <div class="radio-row">
+              <label><input type="radio" name="g_salud" value="0.09" checked /> EsSalud (9%)</label>
+              <label><input type="radio" name="g_salud" value="0.0675" /> EPS / EsSalud (6.75%)</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="g_output"></div>
+    </section>
+
+    <article class="article-section">
+      <h2>¿Cómo se calcula la gratificación de julio y diciembre en Perú?</h2>
+      <p>Los trabajadores de la actividad privada sujetos al régimen laboral general tienen derecho a dos gratificaciones al año: una en <strong>julio</strong> (por Fiestas Patrias, cuyo plazo máximo de pago es el 15 de julio) y otra en <strong>diciembre</strong> (por Navidad, con plazo máximo hasta el 15 de diciembre).</p>
+
+      <h3>Ejemplo numérico paso a paso</h3>
+      <p>Supongamos un trabajador con sueldo básico de <strong>S/ 2,500.00</strong>, con asignación familiar (<strong>S/ 123.00</strong>), afiliado a EsSalud (9%) y que laboró todo el semestre de julio a diciembre:</p>
+      <ul>
+        <li><strong>Remuneración computable:</strong> S/ 2,500.00 + S/ 123.00 = <strong>S/ 2,623.00</strong>.</li>
+        <li><strong>Gratificación por 6 meses completos:</strong> <strong>S/ 2,623.00</strong> (no está afecta a descuentos de AFP ni ONP).</li>
+        <li><strong>Bonificación extraordinaria (9% EsSalud):</strong> S/ 2,623.00 × 9% = <strong>S/ 236.07</strong>.</li>
+        <li><strong>Total depositado en cuenta:</strong> S/ 2,623.00 + S/ 236.07 = <strong>S/ 2,859.07</strong>.</li>
+      </ul>
+
+      <h3>Preguntas frecuentes sobre gratificaciones</h3>
+      <details class="faq-item">
+        <summary>¿Cuándo depositan la gratificación de diciembre y julio?</summary>
+        <p>El empleador debe realizar el depósito dentro de la primera quincena de julio (hasta el 15 de julio) y dentro de la primera quincena de diciembre (hasta el 15 de diciembre).</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿La gratificación tiene descuento de AFP u ONP?</summary>
+        <p>No. Por disposición de la Ley 30334, las gratificaciones están inafectas de aportaciones previsionales (AFP/ONP) y el 9% (o 6.75% con EPS) que antes iba a salud se entrega directamente al trabajador como bonificación extraordinaria.</p>
+      </details>
+    </article>
+
+    <footer class="legal-box">
+      <strong>Nota Legal Importante</strong>
+      Los resultados mostrados son estimaciones referenciales basadas en parámetros laborales configurados para Perú y no constituyen asesoría legal o contable formal.
+      <div class="footer-links">
+        <a href="/">Inicio</a>
+        <a href="/sobre-nosotros.html">Sobre Nosotros</a>
+        <a href="/privacidad.html">Política de Privacidad</a>
+        <a href="/terminos.html">Términos y Condiciones</a>
+        <a href="/contacto.html">Contacto</a>
+      </div>
+    </footer>
+  </div>
+  <script src="/assets/calculators.js"></script>
+</body>
+</html>
