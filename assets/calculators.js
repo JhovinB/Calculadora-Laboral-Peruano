@@ -82,6 +82,66 @@ function calcMesesDiasInclusive(inicio, fin) {
   return { meses, dias };
 }
 
+/**
+ *Whatsapp
+ */
+function mostrarBotonWhatsApp(contenedorId, montoFormateado) {
+  const contenedor = document.getElementById(contenedorId);
+  if (!contenedor) return;
+
+  const ruta = window.location.pathname;
+  let nombreCalculo = "mis beneficios laborales";
+  let rutaPublica = "/";
+
+  if (ruta.includes("gratificacion")) {
+    nombreCalculo = "mi gratificación";
+    rutaPublica = "/gratificacion/";
+  } else if (ruta.includes("cts")) {
+    nombreCalculo = "mi CTS";
+    rutaPublica = "/cts/";
+  } else if (ruta.includes("liquidacion")) {
+    nombreCalculo = "mi liquidación";
+    rutaPublica = "/liquidacion/";
+  } else if (ruta.includes("sueldo-neto")) {
+    nombreCalculo = "mi sueldo neto";
+    rutaPublica = "/sueldo-neto/";
+  } else if (ruta.includes("quinta-categoria")) {
+    nombreCalculo = "mi impuesto de 5ta categoría";
+    rutaPublica = "/quinta-categoria/";
+  } else if (ruta.includes("horas-extras")) {
+    nombreCalculo = "mis horas extras";
+    rutaPublica = "/horas-extras/";
+  }
+
+  const baseUrl = window.location.protocol.startsWith("http")
+    ? window.location.origin
+    : "https://misbeneficiosperu.com";
+  const urlFinal = baseUrl + rutaPublica;
+
+  const mensaje = `Calculé ${nombreCalculo} en Mis Beneficios Perú y me sale *${montoFormateado}*. Calcula la tuya gratis aquí: ${urlFinal}`;
+  const enlaceWhatsApp = `https://api.whatsapp.com/send?text=${encodeURIComponent(mensaje)}`;
+
+  const btnExistente = contenedor.querySelector(".btn-whatsapp");
+  if (btnExistente) {
+    btnExistente.href = enlaceWhatsApp;
+    return;
+  }
+
+  const btn = document.createElement("a");
+  btn.className = "btn-whatsapp";
+  btn.href = enlaceWhatsApp;
+  btn.target = "_blank";
+  btn.rel = "noopener noreferrer";
+  btn.innerHTML = `
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.73.71 5.4 2.07 7.75L.37 31.63l8.11-2.13A15.43 15.43 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.38c-2.41 0-4.78-.65-6.85-1.88l-.49-.29-4.81 1.26 1.28-4.69-.32-.51A12.83 12.83 0 0 1 3.12 16C3.12 8.9 8.9 3.12 16 3.12S28.88 8.9 28.88 16 23.1 28.88 16 28.88zm7.06-9.63c-.39-.19-2.29-1.13-2.64-1.26-.36-.13-.62-.19-.88.19-.26.39-1 1.26-1.23 1.52-.23.26-.45.29-.84.1-.39-.19-1.64-.6-3.12-1.92-1.15-1.03-1.93-2.3-2.16-2.69-.23-.39-.02-.6.17-.79.18-.18.39-.45.58-.68.19-.23.26-.39.39-.65.13-.26.06-.49-.03-.68-.1-.19-.88-2.12-1.2-2.9-.32-.76-.64-.66-.88-.67h-.75c-.26 0-.68.1-1.03.49-.36.39-1.36 1.33-1.36 3.24s1.39 3.76 1.58 4.02c.19.26 2.74 4.18 6.63 5.86.93.4 1.65.64 2.21.82.93.3 1.78.25 2.45.15.75-.11 2.29-.94 2.61-1.84.32-.9.32-1.68.23-1.84-.1-.16-.36-.26-.75-.45z"/>
+    </svg>
+    Compartir resultado por WhatsApp
+  `;
+
+  contenedor.appendChild(btn);
+}
+
 /* 1. Gratificaciones */
 function initGrati() {
   const elSueldo = document.getElementById("g_sueldo");
@@ -140,6 +200,8 @@ function initGrati() {
       </div>
       <div class="info-box">⏳ <strong>TIEMPO A COMPUTAR:</strong> ${mesesEf} MESES Y ${diasEf} DÍAS (Periodo del ${formatDMY(inicioSem)} al ${formatDMY(corteSem)})</div>
     `;
+
+    mostrarBotonWhatsApp("g_output", fmtMoney(total));
   }
 
   ["g_sueldo", "g_periodo", "g_fecha"].forEach((id) => {
@@ -207,6 +269,8 @@ function initCts() {
       </div>
       <div class="info-box">⏳ <strong>TIEMPO A COMPUTAR:</strong> ${mesesEf} MESES Y ${diasEf} DÍAS (Periodo del ${formatDMY(inicioSem)} al ${formatDMY(fechaCorte)})</div>
     `;
+
+    mostrarBotonWhatsApp("c_output", fmtMoney(totalCts));
   }
 
   ["c_sueldo", "c_periodo", "c_fecha"].forEach((id) => {
@@ -336,6 +400,8 @@ function initLiq() {
       </table>
       <div class="info-box">ℹ️ Régimen: <strong>${regimen}</strong> · Remuneración computable: <strong>${fmtMoney(remComp)}</strong> (incluye Asignación Familiar: ${fmtMoney(montoAf)}).</div>
     `;
+
+    mostrarBotonWhatsApp("l_output", fmtMoney(netoLiquidacion));
   }
 
   ["l_sueldo", "l_regimen", "l_ingreso", "l_cese", "l_cts_pagada", "l_pension", "l_quinta", "l_salud", "l_motivo"].forEach((id) => {
@@ -430,6 +496,8 @@ function initNeto() {
       </table>
       <div class="success-box">💵 El colaborador recibirá líquidos cada mes: ${fmtMoney(netoFinal)}</div>
     `;
+
+    mostrarBotonWhatsApp("n_output", fmtMoney(netoFinal));
   }
 
   ["n_sueldo", "n_quinta_modo", "n_quinta_manual", "n_pension", "n_afp_tipo"].forEach((id) => {
@@ -517,6 +585,8 @@ function initIr5() {
       </div>
       <div class="info-box">💡 ${mensajeTramo}</div>
     `;
+
+    mostrarBotonWhatsApp("ir_output", fmtMoney(retencionMensual));
   }
 
   irGratiEl.addEventListener("input", () => {
@@ -591,6 +661,8 @@ function initHe() {
       </div>
       <div class="info-box">⏱️ Detalle: ${rH25.valor}h al 25% = <strong>${fmtMoney(pago25)}</strong> · ${rH35.valor}h al 35% = <strong>${fmtMoney(pago35)}</strong>${document.getElementById("he_noct").checked ? " · Incluye recargo nocturno del 35%." : "."}</div>
     `;
+
+    mostrarBotonWhatsApp("he_output", fmtMoney(totalAdicional));
   }
 
   ["he_sueldo", "he_h25", "he_h35", "he_noct"].forEach((id) => {
